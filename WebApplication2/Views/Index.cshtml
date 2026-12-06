@@ -1,0 +1,33 @@
+﻿@model List<WebApplication2.Models.Plan>
+
+@{
+    ViewData["Title"] = "Plans";
+}
+
+<h2>Our Gym Plans</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var plan in Model)
+        {
+            <tr>
+                <td>@plan.Id</td>
+                <td>@plan.Name</td>
+                <td>@plan.Price</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>No plans yet</p>
+}
